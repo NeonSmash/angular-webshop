@@ -1,2 +1,16 @@
-<h1>{{ appTitle }}</h1>
-<p>{{ subTitle }}</p>
+<div class="shell">
+  <header><a class="brand" href="/">EXPERT<span>.</span></a><span class="demo">DEMO STOREFRONT</span><div class="basket">Basket · {{ count }} items</div></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">TECH FOR EVERYDAY WORK</p><h1>Upgrade your workspace.</h1><p>Explore a curated demonstration catalog of computing and networking products.</p></div><div class="hero-mark" aria-hidden="true">E.</div></section>
+    <section class="toolbar"><div class="filters">@for (c of categories; track c) {<button type="button" [class.active]="category === c" (click)="category = c">{{ c }}</button>}</div><input aria-label="Search products" placeholder="Search products…" [(ngModel)]="query"></section>
+    <div class="content">
+      <section class="catalog" aria-label="Products">
+        @for (p of filtered; track p.id) {
+          <article class="card"><button class="visual" type="button" (click)="selected = p" [attr.aria-label]="'View '+p.name"><span>{{ p.icon }}</span></button><div class="card-body"><small>{{ p.category }}</small><h2>{{ p.name }}</h2><p>{{ p.price | currency:'HUF':'symbol':'1.0-0' }}</p><div class="actions"><button type="button" (click)="selected = p">Details</button><button type="button" class="primary" (click)="add(p)">Add to basket</button></div></div></article>
+        } @empty { <p>No matching products.</p> }
+      </section>
+      <aside><h2>Your basket</h2>@for (p of products; track p.id) { @if (cart[p.id] > 0) { <div class="item"><span>{{ p.name }} × {{ cart[p.id] }}</span><button type="button" (click)="remove(p)" [attr.aria-label]="'Remove '+p.name">−</button></div> } } @if (!count) {<p>Basket is empty.</p>}<div class="total">Total <strong>{{ total | currency:'HUF':'symbol':'1.0-0' }}</strong></div><small>Demo only · no payment or orders</small></aside>
+    </div>
+  </main>
+  @if (selected; as p) { <div class="overlay" (click)="selected = null"><section class="dialog" role="dialog" aria-modal="true" aria-label="Product details" (click)="$event.stopPropagation()"><button type="button" class="close" (click)="selected = null">Close ×</button><div class="visual"><span>{{ p.icon }}</span></div><h2>{{ p.name }}</h2><p>{{ p.detail }}</p><p>{{ p.price | currency:'HUF':'symbol':'1.0-0' }}</p><button type="button" class="primary" (click)="add(p); selected = null">Add to basket</button></section></div> }
+</div>
